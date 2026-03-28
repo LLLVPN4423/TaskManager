@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('500 - Server Error')}"></head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full text-center">
+    <div class="mb-8">
+      <div class="mx-auto h-24 w-24 text-red-600">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+        </svg>
+      </div>
+      <h1 class="mt-4 text-6xl font-bold text-gray-900">500</h1>
+      <h2 class="mt-2 text-3xl font-bold text-gray-900">Server Error</h2>
+      <p class="mt-2 text-sm text-gray-600" th:text="${message}">Something went wrong. Please try again later.</p>
+      <p class="mt-4 text-sm text-gray-500">We're sorry, but something went wrong on our end. Our team has been notified.</p>
+    </div>
+    
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a th:href="@{/tasks}" 
+           class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-150 ease-in-out">
+          <svg class="mr-2 -ml-1 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 1 1 0 000 2H6a2 2 0 100 4h2a2 2 0 100 4H6a2 2 0 100 4h10a2 2 0 002-2V5a2 2 0 00-2-2H6z" clip-rule="evenodd" />
+          </svg>
+          Go to Dashboard
+        </a>
+        <a th:href="@{/projects}" 
+           class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-150 ease-in-out">
+          <svg class="mr-2 -ml-1 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 0h8v12H6V4z" clip-rule="evenodd" />
+          </svg>
+          View Projects
+        </a>
+      </div>
+      
+      <div class="space-y-2">
+        <button onclick="window.location.reload()" 
+                class="inline-flex items-center justify-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition duration-150 ease-in-out">
+          <svg class="mr-2 -ml-1 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+          </svg>
+          Try Again
+        </button>
+        
+        <div class="text-sm text-gray-500">
+          If the problem persists, contact support or 
+          <a th:href="@{/login}" class="font-medium text-purple-600 hover:text-purple-500">go to login page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Create Project')}"></head>
+<body class="bg-gray-50 min-h-screen">
+<div th:replace="~{fragments :: navbar}"></div>
+
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Header -->
+  <div class="mb-8">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">Create Project</h1>
+        <p class="mt-2 text-sm text-gray-600">Fill in the project details below</p>
+      </div>
+      <a th:href="@{/projects}" 
+         class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+        <svg class="mr-2 -ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+        </svg>
+        Back to Projects
+      </a>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="bg-white shadow rounded-lg">
+    <form th:action="@{/projects/new}" th:object="${projectForm}" method="post" class="space-y-6 p-6">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+      
+      <div class="space-y-6">
+        <!-- Project Name -->
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">
+            Project Name <span class="text-red-500">*</span>
+          </label>
+          <input id="name" th:field="*{name}" type="text" required
+                 class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm" 
+                 placeholder="Enter project name">
+          <div th:if="${#fields.hasErrors('name')}" class="mt-2 text-sm text-red-600" th:errors="*{name}">Name error</div>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label for="description" class="block text-sm font-medium text-gray-700">
+            Description
+          </label>
+          <textarea id="description" th:field="*{description}" rows="4"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm" 
+                    placeholder="Enter project description (optional)"></textarea>
+          <div th:if="${#fields.hasErrors('description')}" class="mt-2 text-sm text-red-600" th:errors="*{description}">Description error</div>
+          <p class="mt-2 text-sm text-gray-500">Provide a brief description of your project to help others understand its purpose.</p>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="flex items-center justify-end space-x-3 pt-6 border-t border-gray-200">
+        <a th:href="@{/projects}" 
+           class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+          Cancel
+        </a>
+        <button type="submit" 
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+          <svg class="mr-2 -ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+          Create Project
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
+
