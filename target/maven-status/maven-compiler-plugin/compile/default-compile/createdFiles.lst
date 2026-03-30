@@ -1,6 +1,10 @@
+com\university\taskmanagement\config\ThymeleafConfig.class
+com\university\taskmanagement\web\NotificationApiController.class
 com\university\taskmanagement\service\TaskService.class
 com\university\taskmanagement\model\User.class
 com\university\taskmanagement\model\Task$Status.class
+com\university\taskmanagement\service\TaskReminderService.class
+com\university\taskmanagement\util\GoogleCalendarUtil.class
 com\university\taskmanagement\web\ProjectController.class
 com\university\taskmanagement\web\GlobalExceptionHandler.class
 com\university\taskmanagement\model\Project.class
@@ -11,6 +15,9 @@ com\university\taskmanagement\TaskManagementApplication.class
 com\university\taskmanagement\service\UserService.class
 com\university\taskmanagement\model\Task$Priority.class
 com\university\taskmanagement\service\ProjectService.class
+com\university\taskmanagement\model\Notification.class
+com\university\taskmanagement\web\NotificationController.class
+com\university\taskmanagement\repository\NotificationRepository.class
 com\university\taskmanagement\model\Task.class
 com\university\taskmanagement\web\form\RegisterForm.class
 com\university\taskmanagement\web\HomeController.class
@@ -20,4 +27,5 @@ com\university\taskmanagement\repository\UserRepository.class
 com\university\taskmanagement\web\TaskController.class
 com\university\taskmanagement\web\form\TaskForm.class
 com\university\taskmanagement\web\AuthController.class
+com\university\taskmanagement\service\NotificationService.class
 com\university\taskmanagement\web\form\ProjectForm.class

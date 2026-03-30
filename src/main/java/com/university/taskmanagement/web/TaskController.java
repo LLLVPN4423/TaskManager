@@ -15,12 +15,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -197,6 +192,18 @@ public class TaskController {
         taskService.deleteTask(id);
         redirectAttributes.addFlashAttribute("successMessage", "Task deleted!");
         return "redirect:/tasks";
+    }
+
+    @PostMapping("/tasks/{id}/status")
+    @ResponseBody
+    public String updateTaskStatus(@PathVariable("id") Long id, String status) {
+        try {
+            Task.Status newStatus = Task.Status.valueOf(status.toUpperCase());
+            taskService.updateTaskStatus(id, newStatus);
+            return "Status updated successfully";
+        } catch (Exception e) {
+            return "Error updating status: " + e.getMessage();
+        }
     }
 
     private void addFormModel(Model model) {

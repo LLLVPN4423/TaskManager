@@ -45,5 +45,16 @@ public class UserService {
     public Optional<User> findById(Long id) {
         return userRepository.findById(id);
     }
+
+    @Transactional(readOnly = true)
+    public User getCurrentUser() {
+        return userRepository.findByUsername(getCurrentUsername())
+            .orElseThrow(() -> new IllegalArgumentException("Current user not found"));
+    }
+
+    private String getCurrentUsername() {
+        return org.springframework.security.core.context.SecurityContextHolder.getContext()
+            .getAuthentication().getName();
+    }
 }
 

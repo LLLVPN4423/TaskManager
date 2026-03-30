@@ -119,7 +119,7 @@ public class TaskService {
 
         Project project = projectRepository.findById(form.getProjectId())
                 .orElseThrow(() -> new NoSuchElementException("Project not found"));
-        if (!project.getOwner().getId().equals(currentUser().getId())) {
+        if (!project.getOwner().getId().equals(getCurrentUserOrThrow().getId())) {
             throw new NoSuchElementException("Project not found");
         }
 
@@ -148,6 +148,13 @@ public class TaskService {
         return getTaskOwnedByCurrentUserOrThrow(taskId);
     }
 
+    @Transactional
+    public void updateTaskStatus(Long taskId, Task.Status status) {
+        Task task = getTaskOwnedByCurrentUserOrThrow(taskId);
+        task.setStatus(status);
+        taskRepository.save(task);
+    }
+
     private Task getTaskOwnedByCurrentUserOrThrow(Long taskId) {
         User currentUser = getCurrentUserOrThrow();
         Task task = taskRepository.findById(taskId).orElseThrow(() -> new NoSuchElementException("Task not found"));
@@ -157,10 +164,6 @@ public class TaskService {
             throw new NoSuchElementException("Task not found");
         }
         return task;
-    }
-
-    private User currentUser() {
-        return getCurrentUserOrThrow();
     }
 
     private User getCurrentUserOrThrow() {
